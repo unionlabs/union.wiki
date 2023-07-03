@@ -168,7 +168,7 @@ The last step for genesis validators is to obtain the genesis configuration and 
 To do this, run:
 
 ```sh
-curl https://raw.githubusercontent.com/unionfi/genesis/main/union-testnet/genesis.json > ~/.union/config/genesis.json
+curl https://raw.githubusercontent.com/unionlabs/union/networks/genesis/union-testnet-3/genesis.json > ~/.union/config/genesis.json
 ```
 
 This concludes the instructions for creating and sharing the genesis file.
