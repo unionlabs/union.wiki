@@ -124,6 +124,22 @@ uniond gentx $KEY_NAME $STAKE "bn254" --chain-id union-testnet-3 --pubkey $(unio
 
 This should create a `.json` file under `~/.uniond/config/gentx/`. This `.json` file should be provided to the host node.
 
+### Validating a `gentx-___.json`
+
+Ensure that the result of
+
+```sh
+cat path/to/your/priv_validator_key.json | jq ".pub_key.value"
+```
+
+is identical to the result of 
+
+```sh
+cat path/to/your/gentx-____.json | jq ".body.messages[0].pubkey.key"
+```
+
+If these are identical, then you have used the correct `priv_validator_key` for the generation of your `gentx`.
+
 # Finalizing the Genesis Configuration
 
 The final step to produce a genesis file is to aggregate the genesis transactions created by the genesis validators.
@@ -172,3 +188,13 @@ curl https://raw.githubusercontent.com/unionlabs/union/networks/genesis/union-te
 ```
 
 This concludes the instructions for creating and sharing the genesis file.
+
+### Genesis validator key inclusion sanity check
+
+Each validator that is part of the Genesis configuration (ie, expects that their `gentx` is included), should run
+
+```sh
+cat genesis.json | grep $(cat priv_validator_key.json | jq ".pub_key.value") 
+```
+
+to confirm that their validator key is included in the `genesis.json`. 
