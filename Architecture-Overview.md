@@ -50,7 +50,6 @@ Minimal testing for non-adjacent blocks can be found in [`galoisd/pkg/lightclien
 ### Voyager
 
 > **Warning**
->
 > Voyager is pending a major rewrite. The current implementation can be found in the [`relayer`][voyager] project root.
 
 #### Testing & QA
@@ -69,7 +68,8 @@ An IBC connection and channel need to be opened before transactions between Unio
 
 These steps will demonstrate opening a connection between a local Union and Ethereum devnet.
 
-***Note**: This documentation aims to provide a code walk-through alongside the execution of the commands to open a channel. See our tutorial for [how to open a channel](https://docs.union.build/sdk/advanced/open-a-channel) for more information.*
+> **Note**
+> This documentation aims to provide a code walk-through alongside the execution of the commands to open a channel. See our tutorial for [how to open a channel](https://docs.union.build/sdk/advanced/open-a-channel) for more information.
 
 ### Creating Clients
 
@@ -231,7 +231,8 @@ To start a transaction from Cosmos to Ethereum, you can use the wasm command tha
 
 We use the `tx wasm execute` sub-command of `uniond` to call the ICS20 contract we have deployed.
 
-***Note**: the `channel` value comes from the channel IDs established by the channel handshake.*
+> **Note**
+> The `channel` value comes from the channel IDs established by the channel handshake.*
 
 ```sh
 uniond tx wasm execute \
