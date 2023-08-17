@@ -15,7 +15,7 @@ While the Union repo is host to many projects, the projects below makeup our cor
 
 The Union Node, often referred to by its binary `uniond`, is our Cosmos Node running [CometBLS] for consensus.
 
-You can find information on how to run and build `uniond` in the [`uniond `project root][uniond].
+You can find information on how to run and build `uniond` in the [`uniond`][uniond] project root.
 
 The Union Node is running [our fork of the cosmos-sdk][unionlabs/cosmos-sdk]. In our fork of the cosmos-sdk, we have implemented [epoch staking](https://github.com/unionlabs/union/discussions/14), [CometBLS], and the bn254 signature scheme.
 
@@ -29,7 +29,7 @@ We also supply several linting tools via Nix commands in [`uniond/uniond.nix`](h
 
 Inspired by programs such as [cosmovisor](https://github.com/cosmos/cosmos-sdk/tree/d0f23440bb043bac7d9eeacf2318fa5f1eeea76c/tools/cosmovisor), Unionvisor is built to monitor and preform upgrades of the `uniond` binary. 
 
-You can find information on how to run and build Unionvisor in the [`unionvisor` project root][unionvisor].
+You can find information on how to run and build Unionvisor in the [`unionvisor`][unionvisor] project root.
 
 #### Testing & QA
 
