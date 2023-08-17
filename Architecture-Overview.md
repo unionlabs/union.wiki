@@ -49,7 +49,9 @@ Minimal testing for non-adjacent blocks can be found in [`galoisd/pkg/lightclien
 
 ### Voyager
 
-Voyager is pending a major rewrite. The current implementation can be found in the [`relayer`][voyager] project root.
+> **Warning**
+>
+> Voyager is pending a major rewrite. The current implementation can be found in the [`relayer`][voyager] project root.
 
 #### Testing & QA
 
@@ -66,6 +68,8 @@ This section will walk you through those workflows and help you understand what 
 An IBC connection and channel need to be opened before transactions between Union and its counterparties can begin. This can be accomplished by interfacing with the Voyager following the workflow below.
 
 These steps will demonstrate opening a connection between a local Union and Ethereum devnet.
+
+***Note**: This documentation aims to provide a code walk-through alongside the execution of the commands to open a channel. See our tutorial for [how to open a channel](https://docs.union.build/sdk/advanced/open-a-channel) for more information.*
 
 ### Creating Clients
 
@@ -226,6 +230,8 @@ There are two main transaction workflows: Cosmos → Ethereum and Ethereum → C
 To start a transaction from Cosmos to Ethereum, you can use the wasm command that we [import](https://github.com/unionlabs/union/blob/014d85e6201ba4d0c940af30ecc69eeeb146bdb8/uniond/app/app.go#L203) into `uniond`.
 
 We use the `tx wasm execute` sub-command of `uniond` to call the ICS20 contract we have deployed.
+
+***Note**: the `channel` value comes from the channel IDs established by the channel handshake.*
 
 ```sh
 uniond tx wasm execute \
