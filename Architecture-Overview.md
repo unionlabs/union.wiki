@@ -6,26 +6,54 @@ This page provides an in-depth overview of the projects that make up the main Un
 
 While the Union repo is host to many projects, the projects below makeup our core infrastructure.
 
-- **The Union Node (`uniond`)** - Our Cosmos Node running CometBLS.
+- **The Union Node (`uniond`)** - Our Cosmos Node running [CometBLS].
 - **Unionvisor** - A supervisor for the `uniond` binary, ensuring it is updated correctly.
 - **Galois** - The Union prover, used to conduct zero-knowledge proofs.
 - **Voyager** - A relayer between Union's projects and it's counterparties.
 
 ### The Union Node
 
-<!-- TODO: Breif overview of how the uniond project is structured -->
+The Union Node, often referred to by its binary `uniond`, is our Cosmos Node running [CometBLS] for consensus.
+
+You can find information on how to run and build `uniond` in the [`uniond `project root][uniond].
+
+The Union Node is running [our fork of the cosmos-sdk][unionlabs/cosmos-sdk]. In our fork of the cosmos-sdk, we have implemented [epoch staking](https://github.com/unionlabs/union/discussions/14), [CometBLS], and the bn254 signature scheme.
+
+#### Testing & QA
+
+The Union Node contains a basic go test suite to ensure our cryptographic primitives are functioning and that the app/modules build successfully.
+
+We also supply several linting tools via Nix commands in [`uniond/uniond.nix`](https://github.com/unionlabs/union/blob/014d85e6201ba4d0c940af30ecc69eeeb146bdb8/uniond/uniond.nix)
 
 ### Unionvisor
 
-<!-- TODO: Breif overview of how the Unionvisor project is structured -->
+Inspired by programs such as [cosmovisor](https://github.com/cosmos/cosmos-sdk/tree/d0f23440bb043bac7d9eeacf2318fa5f1eeea76c/tools/cosmovisor), Unionvisor is built to monitor and preform upgrades of the `uniond` binary. 
+
+You can find information on how to run and build Unionvisor in the [`unionvisor` project root][unionvisor].
+
+#### Testing & QA
+
+The project files contain extensive test data to simulate such upgrades within our cargo test suite.
 
 ### Galois
 
-<!-- TODO: Breif overview of how the Galois project is structured -->
+Galois, the Union prover, can be found in the [`galoisd`][galois] project root. 
+
+CLI definitions: [`galoisd/cmd/galoisd`](https://github.com/unionlabs/union/tree/014d85e6201ba4d0c940af30ecc69eeeb146bdb8/galoisd/cmd/galoisd).
+
+The GRPC interface definitions: [`galoisd/grpc/api/v1`](https://github.com/unionlabs/union/tree/014d85e6201ba4d0c940af30ecc69eeeb146bdb8/galoisd/grpc/api/v1)
+
+#### Testing & QA
+
+Minimal testing for non-adjacent blocks can be found in [`galoisd/pkg/lightclient/nonadjacent/circuit_test.go`](https://github.com/unionlabs/union/blob/014d85e6201ba4d0c940af30ecc69eeeb146bdb8/galoisd/pkg/lightclient/nonadjacent/circuit_test.go).
 
 ### Voyager
 
-<!-- TODO: Breif overview of how the Relayer project is structured -->
+Voyager is pending a major rewrite. The current implementation can be found in the [`relayer`][voyager] project root.
+
+#### Testing & QA
+
+Voyager has minimal testing for converting between events.
 
 # Primary Workflows
 
@@ -45,12 +73,16 @@ Before creating a connection and channel to conduct transactions over, the Voyag
 
 ```sh
 # Create a union client
-relayer client create union ethereum08-wasm --on union-devnet --counterparty ethereum-devnet --evm-preset minimal
+relayer client create union ethereum08-wasm \
+    --on union-devnet \
+    --counterparty ethereum-devnet \
+    --evm-preset minimal
 
 # Create an evm client
-relayer client create evm cometbls --on ethereum-devnet --counterparty union-devnet
+relayer client create evm cometbls \
+    --on ethereum-devnet \
+    --counterparty union-devnet
 ```
-
 
 The `client create` command has two sub-commands used above: `union ethereum08-wasm` and `evm cometbls`.
 
@@ -80,7 +112,11 @@ With the client ID retrieved, the connection handshake can begin.
 To start the connection handshake, we can use the `connection open` sub-command of Voyager.
 
 ```sh
-relayer connection open --to-chain union-devnet --to-client 08-wasm-0 --from-chain ethereum-devnet --from-client cometbls-new-0
+relayer connection open \
+    --to-chain union-devnet \
+    --to-client 08-wasm-0 \
+    --from-chain ethereum-devnet \
+    --from-client cometbls-new-0
 ```
 
  The example above creates a connection to the Union devnet from the Ethereum devnet. 
@@ -120,7 +156,13 @@ Finally, before transactions can be conducted - a channel needs to be opened for
 To start a channel handshake, you can use the `channel open` sub-command of Voyager. 
 
 ```sh
-relayer channel open --from-chain union-devnet --from-connection connection-1 --from-port wasm.CONTRACT_ADDRESS --to-chain ethereum-devnet --to-connection connection-2 --to-port transfer
+relayer channel open \
+    --from-chain union-devnet \
+    --from-connection connection-1 \
+    --from-port wasm.CONTRACT_ADDRESS \
+    --to-chain ethereum-devnet \
+    --to-connection connection-2 \
+    --to-port transfer
 ```
 
 <!-- TODO: Elaborate on this process. It's details aren't captured by the sequence diagram and the process itself is complex and lengthy. -->
@@ -153,8 +195,12 @@ Once success has been reported, the IBC channel is established.
 
 ## Instantiating Union's ICS20 Contract
 
-<!-- TODO -->
+Voyager and our bridged transactions depend on our [ICS20] contract being deployed and instantiated via the `uniond` wasm module.
+
+In our devnet, we use nix to deploy our [ICS20] transfer and [ping-pong](https://github.com/unionlabs/union/tree/014d85e6201ba4d0c940af30ecc69eeeb146bdb8/cosmwasm/ucs00-pingpong) contract through our [devnet genesis](https://github.com/unionlabs/union/blob/014d85e6201ba4d0c940af30ecc69eeeb146bdb8/networks/genesis/devnet.nix). However, after the contract is deployed - it still needs to be instantiated with the following command:
+ 
 ```sh
+# Instantiate the contract
 uniond tx wasm instantiate 1 \
   '{"default_timeout":10000,"gov_contract":"union1jk9psyhvgkrt2cumz8eytll2244m2nnz4yt2g2","allowlist":[]}' \
   --label blah \
@@ -167,16 +213,20 @@ uniond tx wasm instantiate 1 \
   --chain-id union-devnet-1 \
   -y
 
+# Check for success
 uniond query wasm list-contracts-by-code 1 | yq '.contracts[-1]' --raw-output
 ```
 
 ## Sending Transactions
 
-<!-- TODO -->
+Currently, there are two main transaction workflows: Cosmos → Ethereum and Ethereum → Cosmos.
 
 ### Cosmos → Ethereum
 
-<!-- TODO -->
+To start a transaction from Cosmos to Ethereum, you can use the wasm command that we [import](https://github.com/unionlabs/union/blob/014d85e6201ba4d0c940af30ecc69eeeb146bdb8/uniond/app/app.go#L203) into `uniond`.
+
+We use the `tx wasm execute` sub-command of `uniond` to call the ICS20 contract we have deployed.
+
 ```sh
 uniond tx wasm execute \
   union14hj2tavq8fpesdwxxcu44rty3hh90vhujrvcmstl4zr3txmfvw9s3e9fe2 \
@@ -191,11 +241,14 @@ uniond tx wasm execute \
 
 ### Ethereum → Cosmos
 
-<!-- TODO -->
+To conduct a transaction from Ethereum to Cosmos, Voyager can be used to initiate the transaction. This can be done with the `transfer` sub-command.
+
+The entry point for the transfer command can be found [here](https://github.com/unionlabs/union/blob/014d85e6201ba4d0c940af30ecc69eeeb146bdb8/relayer/src/main.rs#L317-L365).
+
+This will call into the `send_transfer` function of our [ICS20] contract.
+
 ```sh
-relayer \
-  --config-file-path ~/projects/union/union/relayer-config.json \
-  transfer \
+relayer transfer \
   --from ethereum-devnet --to union-devnet \
   --amount 10 \
   --denom "transfer/channel-0/stake" \
@@ -204,3 +257,10 @@ relayer \
   --source-channel channel-0
 ```
 
+[ICS20]: https://github.com/unionlabs/union/tree/014d85e6201ba4d0c940af30ecc69eeeb146bdb8/cosmwasm/cw20-ics20 
+[CometBLS]: https://docs.union.build/architecture/cometbls
+[uniond]: https://github.com/unionlabs/union/tree/014d85e6201ba4d0c940af30ecc69eeeb146bdb8/uniond
+[unionlabs/cosmos-sdk]: https://github.com/unionlabs/cosmos-sdk
+[unionvisor]: https://github.com/unionlabs/union/tree/014d85e6201ba4d0c940af30ecc69eeeb146bdb8/unionvisor 
+[voyager]: (https://github.com/unionlabs/union/tree/014d85e6201ba4d0c940af30ecc69eeeb146bdb8/relayer)
+[galois]: https://github.com/unionlabs/union/tree/014d85e6201ba4d0c940af30ecc69eeeb146bdb8/galoisd
