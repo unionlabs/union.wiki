@@ -1,19 +1,19 @@
 # Architecture Overview
 
-This page provides an in-depth overview of the projects that make up the main Union repository. The goal of this page is to ensure that auditors and contributors are familiar with Union's projects and how these projects work together.
+This page provides an in-depth overview of the projects that make up the main Union repository. This page aims to ensure that auditors and contributors are familiar with Union's projects and how these projects work together.
 
 ## Projects
 
-While the Union repo is host to many projects, the projects below makeup our core infrastructure.
+While the Union repo hosts many projects, the projects below comprise our core infrastructure.
 
 - **The Union Node (`uniond`)** - Our Cosmos Node running [CometBLS].
 - **Unionvisor** - A supervisor for the `uniond` binary, ensuring it is updated correctly.
 - **Galois** - The Union prover, used to conduct zero-knowledge proofs.
-- **Voyager** - A relayer between Union's projects and it's counterparties.
+- **Voyager** - A relayer between Union's projects and its counterparties.
 
 ### The Union Node
 
-The Union Node, often referred to by its binary `uniond`, is our Cosmos Node running [CometBLS] for consensus.
+The Union Node, often called by its binary `uniond`, is our Cosmos Node running [CometBLS] for consensus.
 
 You can find information on how to run and build `uniond` in the [`uniond`][uniond] project root.
 
@@ -27,13 +27,13 @@ We also supply several linting tools via Nix commands in [`uniond/uniond.nix`](h
 
 ### Unionvisor
 
-Inspired by programs such as [cosmovisor](https://github.com/cosmos/cosmos-sdk/tree/d0f23440bb043bac7d9eeacf2318fa5f1eeea76c/tools/cosmovisor), Unionvisor is built to monitor and preform upgrades of the `uniond` binary. 
+Inspired by programs such as [cosmovisor](https://github.com/cosmos/cosmos-sdk/tree/d0f23440bb043bac7d9eeacf2318fa5f1eeea76c/tools/cosmovisor), Unionvisor monitors and performs upgrades of the `uniond` binary. 
 
 You can find information on how to run and build Unionvisor in the [`unionvisor`][unionvisor] project root.
 
 #### Testing & QA
 
-The project files contain extensive test data to simulate such upgrades within our cargo test suite.
+The project files contain extensive test data to simulate upgrades within our cargo test suite.
 
 ### Galois
 
@@ -59,17 +59,17 @@ Voyager has minimal testing for converting between events.
 
 Besides running our binaries, there are several workflows to be aware of to understand how our products work together.
 
-This sections will walk you through those workflows and help you understand what parts of the codebase they touch.
+This section will walk you through those workflows and help you understand what parts of the codebase they touch.
 
 ## Opening a Connection
 
-Before transactions between Union and its counterparties can begin, a connection and channel needs to be opened. This can be accomplished by interfacing with the Voyager following the workflow below.
+An IBC connection and channel need to be opened before transactions between Union and its counterparties can begin. This can be accomplished by interfacing with the Voyager following the workflow below.
 
 These steps will demonstrate opening a connection between a local Union and Ethereum devnet.
 
 ### Creating Clients
 
-Before creating a connection and channel to conduct transactions over, the Voyager needs to be made aware of the client networks. This can be done with the `client create` sub-command of Voyager:
+Before creating a connection and channel to conduct transactions, Voyager needs to be made aware of the client networks. This can be done with the `client create` sub-command of Voyager:
 
 ```sh
 # Create a union client
@@ -86,7 +86,7 @@ relayer client create evm cometbls \
 
 The `client create` command has two sub-commands used above: `union ethereum08-wasm` and `evm cometbls`.
 
-This will use the call the [`create_client`](https://github.com/unionlabs/union/blob/5e8d2bdf5fac55b8505e44565a6fb4e5b687163e/relayer/src/chain.rs#L166-L170) function implemented by both `Union` and `Evm`. This function will contact either the Union or Ethereum chain to get a client ID that is unique to the network.
+This will use the call the [`create_client`](https://github.com/unionlabs/union/blob/5e8d2bdf5fac55b8505e44565a6fb4e5b687163e/relayer/src/chain.rs#L166-L170) function implemented by both `Union` and `Evm`. This function will contact the Union or Ethereum chain to get a client ID unique to the respective network.
 
 The entry-point for the `client create` command can be found [here](https://github.com/unionlabs/union/blob/5e8d2bdf5fac55b8505e44565a6fb4e5b687163e/relayer/src/main.rs#L124-L177). After this point, the command follows this sequence diagram:
 
@@ -151,7 +151,7 @@ Once success has been reported, the IBC connection is established.
 
 ### Channel Handshake
 
-Finally, before transactions can be conducted - a channel needs to be opened for the transaction to be conducted on.
+Finally, a channel needs to be opened for the transaction to be conducted.
 
 To start a channel handshake, you can use the `channel open` sub-command of Voyager. 
 
@@ -219,7 +219,7 @@ uniond query wasm list-contracts-by-code 1 | yq '.contracts[-1]' --raw-output
 
 ## Sending Transactions
 
-Currently, there are two main transaction workflows: Cosmos → Ethereum and Ethereum → Cosmos.
+There are two main transaction workflows: Cosmos → Ethereum and Ethereum → Cosmos.
 
 ### Cosmos → Ethereum
 
