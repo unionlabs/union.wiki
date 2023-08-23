@@ -254,8 +254,6 @@ To conduct a transaction from Ethereum to Cosmos, Voyager can be used to initiat
 
 The entry point for the transfer command can be found [here](https://github.com/unionlabs/union/blob/014d85e6201ba4d0c940af30ecc69eeeb146bdb8/relayer/src/main.rs#L317-L365).
 
-This will call into the `send_transfer` function of our [ICS20] contract.
-
 ```sh
 relayer transfer \
   --from ethereum-devnet --to union-devnet \
@@ -266,6 +264,24 @@ relayer transfer \
   --source-channel channel-0
 ```
 
+Following the execution of this command, we'll call into the [`relayer::chain::evm::Evm::transfer()`](https://github.com/unionlabs/union/blob/4a595b6003eb3e7ae0a9413d85b2a8327c4387b7/relayer/src/chain/evm.rs#L247-L287) function which is responsible for calling the `send_transfer` function of our [ICS20] contract.
+
+## Galois Proofs
+
+Galois proofs are initiated by Voyager as part of the [`relayer::chain::cosmos::Ethereum::update_counterparty_client()`](https://github.com/unionlabs/union/blob/main/relayer/src/chain/cosmos.rs#L714-L1056) function. The `update_counterparty_client()` function is called from three places:
+
+1. Multiple times in the connection handshake.
+2. Multiple times in the channel handshake.
+3. Once in the `relay_packets()` function that is part of the `relay` sub-command of Voyager.
+
+Before a proof can be conducted a [`ProveRequest`] must be constructed.
+
+The [`ProveRequest`] is constructed from the signatures and metadata of the most recent signed commit of the Cosmos chain.
+
+The [`ProveRequest`] is then submitted to [Galois][galois] which conducts the proof and returns a [`ProveResponse`].
+
+The [`ProveResponse`] is then used in combination with the most recent signed Cosmos commit to construct a `SignedHeader` and, with the `SignedHeader` a `cometbls::header::Header` which is sent as an update to the counterparty with `update_client()`
+
 [ICS20]: https://github.com/unionlabs/union/tree/014d85e6201ba4d0c940af30ecc69eeeb146bdb8/cosmwasm/cw20-ics20 
 [CometBLS]: https://docs.union.build/architecture/cometbls
 [uniond]: https://github.com/unionlabs/union/tree/014d85e6201ba4d0c940af30ecc69eeeb146bdb8/uniond
@@ -273,3 +289,5 @@ relayer transfer \
 [unionvisor]: https://github.com/unionlabs/union/tree/014d85e6201ba4d0c940af30ecc69eeeb146bdb8/unionvisor 
 [voyager]: (https://github.com/unionlabs/union/tree/014d85e6201ba4d0c940af30ecc69eeeb146bdb8/relayer)
 [galois]: https://github.com/unionlabs/union/tree/014d85e6201ba4d0c940af30ecc69eeeb146bdb8/galoisd
+[`ProveRequest`]: https://github.com/unionlabs/union/blob/1cd311d04f14788ae1b3f5438d01eda54cabc958/galoisd/proto/api/v1/galois.proto#L27-L31
+[`ProveResponse`]: https://github.com/unionlabs/union/blob/1cd311d04f14788ae1b3f5438d01eda54cabc958/galoisd/proto/api/v1/galois.proto#L33-L37
