@@ -6,14 +6,14 @@ This page provides an in-depth overview of the projects that make up the main Un
 
 While the Union repo hosts many projects, the projects below comprise our core infrastructure.
 
-- **The Union Node (`uniond`)** - Our Cosmos Node running [CometBLS].
+- **The Union Node (`uniond`)** - Our CosmosSDK-based node built on top of [CometBLS].
 - **Unionvisor** - A supervisor for the `uniond` binary, ensuring it is updated correctly.
 - **Galois** - The Union prover, used to conduct zero-knowledge proofs.
 - **Voyager** - A relayer between Union's projects and its counterparties.
 
 ### The Union Node
 
-The Union Node, often called by its binary `uniond`, is our Cosmos Node running [CometBLS] for consensus.
+The Union Node, often called by its binary `uniond`, is our CosmosSDK-based node running [CometBLS] for consensus.
 
 You can find information on how to run and build `uniond` in the [`uniond`][uniond] project root.
 
@@ -27,7 +27,7 @@ We also supply several linting tools via Nix commands in [`uniond/uniond.nix`](h
 
 ### Unionvisor
 
-Inspired by programs such as [cosmovisor](https://github.com/cosmos/cosmos-sdk/tree/d0f23440bb043bac7d9eeacf2318fa5f1eeea76c/tools/cosmovisor), Unionvisor monitors and performs upgrades of the `uniond` binary. 
+Inspired by programs such as [cosmovisor](https://github.com/cosmos/cosmos-sdk/tree/d0f23440bb043bac7d9eeacf2318fa5f1eeea76c/tools/cosmovisor), Unionvisor monitors and performs upgrades of the `uniond` binary. It is designed in order to work with reproducibly built _bundles_ of `uniond` binaries.
 
 You can find information on how to run and build Unionvisor in the [`unionvisor`][unionvisor] project root.
 
@@ -49,8 +49,10 @@ Minimal testing for non-adjacent blocks can be found in [`galoisd/pkg/lightclien
 
 ### Voyager
 
+Our relayer that integrates with Galois, optimised for relaying ZK proofs.
+
 > **Warning**
-> Voyager is pending a major rewrite. The current implementation can be found in the [`relayer`][voyager] project root.
+> Voyager is pending a major rewrite. The current implementation can be found in the [`voyager`][voyager] project root.
 
 #### Testing & QA
 
