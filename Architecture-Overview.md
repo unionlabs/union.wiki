@@ -274,13 +274,25 @@ Galois proofs are initiated by Voyager as part of the [`relayer::chain::cosmos::
 2. Multiple times in the channel handshake.
 3. Once in the `relay_packets()` function that is part of the `relay` sub-command of Voyager.
 
-Before a proof can be conducted a [`ProveRequest`] must be constructed.
+This section will walk through the interaction between Voyager and Galois.
+
+### Galois Request
+
+Before a proof can be conducted a [`ProveRequest`] must be constructed. A [`ProveRequest`] is made from a vote, and a trusted and untrusted commit.
 
 The [`ProveRequest`] is constructed from the signatures and metadata of the most recent signed commit of the Cosmos chain.
 
+Until we support validator set drift, the trusted and untrusted commit are the same. This commit is made up of: the list of validators, the list of signatures, and a bitmap indicating if the validators signed or not.
+
+The vote is constructed from information about the block and chain from the commit.
+
 The [`ProveRequest`] is then submitted to [Galois][galois] which conducts the proof and returns a [`ProveResponse`].
 
-The [`ProveResponse`] is then used in combination with the most recent signed Cosmos commit to construct a `SignedHeader` and, with the `SignedHeader` a `cometbls::header::Header` which is sent as an update to the counterparty with `update_client()`
+### Galois Response
+
+The [`ProveResponse`] contains a zero-knowledge proof, a trusted and untrusted validator set root.
+
+The [`ProveResponse`] is then used in combination with the most recent signed Cosmos commit to construct a `cometbls::header::Header`. The `SignedHeader` is built from information form the commit, and combined with the untrusted validator set and zero-knowledge poof to form the `Header` which is submitted to [`update_client()`](https://github.com/unionlabs/union/blob/2fb5a687ae4f89438ae4e1b68356ca868c0a0ca0/voyager/src/chain/evm.rs#L667-L706) to update the EVM via the IBC contract.
 
 [ICS20]: https://github.com/unionlabs/union/tree/014d85e6201ba4d0c940af30ecc69eeeb146bdb8/cosmwasm/cw20-ics20 
 [CometBLS]: https://docs.union.build/architecture/cometbls
