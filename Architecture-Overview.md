@@ -268,7 +268,7 @@ Following the execution of this command, we'll call into the [`relayer::chain::e
 
 ## Galois Proofs
 
-Galois proofs are initiated by Voyager as part of the [`relayer::chain::cosmos::Ethereum::update_counterparty_client()`](https://github.com/unionlabs/union/blob/main/relayer/src/chain/cosmos.rs#L714-L1056) function. The `update_counterparty_client()` function is called from three places:
+Galois proofs are initiated by Voyager as part of the [`relayer::chain::cosmos::Ethereum::update_counterparty_client()`](https://github.com/unionlabs/union/blob/2fb5a687ae4f89438ae4e1b68356ca868c0a0ca0/voyager/src/chain/cosmos.rs#L708-L1050) function. The `update_counterparty_client()` function is called from three places:
 
 1. Multiple times in the connection handshake.
 2. Multiple times in the channel handshake.
