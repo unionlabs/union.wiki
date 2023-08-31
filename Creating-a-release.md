@@ -12,7 +12,7 @@ In the document below, replace VERSION with your version, such as `v0.10.0`
 ## Phase 3: Adding the release to `bundle-testnet`
 1. Add the new uniond version here: https://github.com/unionlabs/union/blob/68eec5926d7c50e3c1d78ab87c4af4b09b2806d6/flake.nix#L60
 2. Add it to the bundle here: https://github.com/unionlabs/union/blob/68eec5926d7c50e3c1d78ab87c4af4b09b2806d6/unionvisor/unionvisor.nix#L41
-3. Do `GIT_LFS_SKIP_SMUDGE=1 nix flake lock --update-input v0_10_0` where `v0_10_0` is your input
+3. Do `GIT_LFS_SKIP_SMUDGE=1 nix flake lock --update-input v0_10_0` where `v0_10_0` is your version
 4. Create a PR to add the new version to the `bundle-testnet` and merge it
 
 ## Phase 4: Updating the validators
