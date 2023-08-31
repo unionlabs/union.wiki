@@ -11,3 +11,10 @@ Sometimes, it's necessary to know the `x/gov` module account (or the accounts of
 ```sh
 uniond query auth accounts --output json | jq '.accounts[] | select(.name == "gov")'
 ```
+
+## Running a `uniond` command with docker
+
+Just alias this, for your own sake.
+```sh
+alias uniond='docker run --mount type=bind,source="$HOME/uniond-config/",target=/app -it ghcr.io/unionlabs/uniond:$UNIOND_VERSION --home /app/.union'
+```
