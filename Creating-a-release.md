@@ -29,15 +29,15 @@ In the document below, replace VERSION with your version, such as `v0.10.0`
    "@type": "/cosmos.upgrade.v1beta1.MsgSoftwareUpgrade",
    "authority": "union10d07y265gmmuvt4z0w9aw880jnsr700js4jdcz",
    "plan": {
-    "name": "v0.9.0",
+    "name": "VERSION",
     "height": "300",
-    "info": "v0.9.0"
+    "info": "VERSION"
    }
   }
  ],
  "deposit": "15000000muno",
- "title": "v0.9.0",
- "summary": "Upgrade to v0.9.0"
+ "title": "VERSION",
+ "summary": "Upgrade to VERSION"
 }
 ```
 Make sure that `height` is current height + 250 blocks
