@@ -1,3 +1,5 @@
+In the document below, replace VERSION with your version, such as `v0.10.0`
+
 ## Phase 1:  Adding the upgrade to `uniond`
 1. Write upgrade handler `uniond/app/upgrades/VERSION`
 2. Add upgrade to `uniond/app/upgrades.go`
@@ -5,7 +7,7 @@
 
 ## Phase 2: Release branch and the first release candidate
 1. Create `release-VERSION` branch from main
-2. On that branch, create tag `VERSION-rc1`. Push that tag
+2. On that branch, create tag `VERSION-rc1` with body `VERSION-rc1`. Push that tag
 
 ## Phase 3: Adding the release to `bundle-testnet`
 1. Add the new uniond version here: https://github.com/unionlabs/union/blob/68eec5926d7c50e3c1d78ab87c4af4b09b2806d6/flake.nix#L60
