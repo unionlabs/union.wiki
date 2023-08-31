@@ -43,8 +43,8 @@ In the document below, replace VERSION with your version, such as `v0.10.0`
 ```
 Make sure that `height` is current height + 250 blocks
 
-4. Submit the proposal: `./uniond tx gov submit-proposal ./proposal-v0.10.0.json --from cor-systems --node https://rpc.0xc0dejug.uno:443`
-5. Let everyone vote on the proposal: `./uniond tx gov vote 400 yes --from cor-systems --chain-id union-testnet-3 --node https://rpc.0xc0dejug.uno:443`
+4. Submit the proposal: `./uniond tx gov submit-proposal ./proposal-v0.10.0.json --from MONIKER --node https://rpc.0xc0dejug.uno:443`
+5. Let everyone vote on the proposal: `./uniond tx gov vote 400 yes --from MONIKER --chain-id union-testnet-3 --node https://rpc.0xc0dejug.uno:443`
 	1. Where 400 should be the proposal # of the upgrade
 
 
