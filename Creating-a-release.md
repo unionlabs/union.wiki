@@ -16,7 +16,7 @@ In the document below, replace VERSION with your version, such as `v0.10.0`
 4. Create a PR to add the new version to the `bundle-testnet` and merge it
 
 ## Phase 4: Updating the validators
-1. Use `nixos rebuild-switch` in order to upgrade the Unionvisor version on your remote validator
+1. Use `nixos rebuild-switch` in order to upgrade the Unionvisor version on your remote validator (example: `GIT_LFS_SKIP_SMUDGE=1 nixos-rebuild switch --flake .#testnet-validator --target-host union-testnet.cor.systems -L`
 2. Wait for the deployment to be complete
 
 ## Phase 5: On-chain upgrade proposal
