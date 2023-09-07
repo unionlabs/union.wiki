@@ -5,7 +5,7 @@ It works as follows:
 1. Imagine you're here in your editor, and want to insert a TODO:
 <img width="919" alt="Screenshot 2023-09-07 at 21 30 53" src="https://github.com/unionlabs/union/assets/4728062/8fb8ff6f-b997-4335-bd2e-5743e0545337">
 
-2. Use your editors command to execute a command and insert the output. (for example, in Helix, this is done by pressing `!` in normal mode). Then type `tdc "Your issue title"`:
+2. Use your editors command to execute a command and insert the output. (for example: in Helix this is done by pressing `!` in normal mode). Then type `tdc "Your issue title"`:
 <img width="750" alt="Screenshot 2023-09-07 at 21 31 26" src="https://github.com/unionlabs/union/assets/4728062/0414b9f3-7dd2-47fb-9fe6-6abf939df4f9">
 
 3. `tdc` will create the issue for you, and create a comment in the format of `TODO(org/repo#issue): issue title`. This way it is easy to search the codebase for the line of code that inspired the issues' creation.
