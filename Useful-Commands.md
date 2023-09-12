@@ -18,3 +18,13 @@ Just alias this, for your own sake.
 ```sh
 alias uniond='docker run --mount type=bind,source="$HOME/uniond-config/",target=/app -it ghcr.io/unionlabs/uniond:$UNIOND_VERSION --home /app/.union'
 ```
+
+## Updating Vendored go dependencies
+
+Have you added a go dependency to `uniond` or `galoisd` and are wondering why the gods have forsaken you?
+
+Try updating the vendored directories of all of our go projects in unionlabs/union with our nifty nix command:
+
+```sh
+nix run .\#go-vendor
+```
