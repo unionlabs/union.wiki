@@ -15,11 +15,35 @@ In the document below, replace VERSION with your version, such as `v0.10.0`
 3. Do `GIT_LFS_SKIP_SMUDGE=1 nix flake lock --update-input v0_10_0` where `v0_10_0` is your version
 4. Create a PR to add the new version to the `bundle-testnet` and merge it
 
-## Phase 4: Updating the validators
+## Phase 4: Test the Migration
+
+Before the release is deployed to validators and an upgrade is proposed, the release should be tested via our e2e test suite.
+
+### Upgrade from Genesis
+
+The upgrade from genesis test will ensure that, starting from the testnet genesis, all of our upgrades can be successfully applied to the network.
+
+To ensure the latest upgrade is also tested, open [`e2e/upgrades.nix`](https://github.com/unionlabs/union/blob/97d2920c62a524a19ca741e2ee1d7b0544351e8c/e2e/upgrades.nix) and append a call to `upgradeTo` to the end of the `upgrade-from-genesis` script.
+
+These calls are in the form of:
+
+```python
+${upgradeTo "v$MAJOR.$MINOR.$PATCH" $HEIGHT}
+```
+
+For example: 
+
+```python
+${upgradeTo "v0.10.0" 20}
+```
+
+It's suggested to have 10 blocks between each upgrade.
+
+## Phase 5: Updating the validators
 1. Use `nixos rebuild-switch` in order to upgrade the Unionvisor version on your remote validator (example: `GIT_LFS_SKIP_SMUDGE=1 nixos-rebuild switch --flake .#testnet-validator --target-host union-testnet.cor.systems -L`
 2. Wait for the deployment to be complete
 
-## Phase 5: On-chain upgrade proposal
+## Phase 6: On-chain upgrade proposal
 1. Creating the `proposal-VERSION.json`
 2. `./uniond tx gov draft-proposal --node https://rpc.0xc0dejug.uno:443`
 3. Change it so that it matches the following structure, as the default is incorrect:
