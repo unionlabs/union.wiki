@@ -23,7 +23,7 @@ alias uniond='docker run --mount type=bind,source="$HOME/uniond-config/",target=
 
 Have you added a go dependency to `uniond` or `galoisd` and are wondering why the gods have forsaken you?
 
-Try updating the vendored directories of all of our go projects in unionlabs/union with our nifty nix command:
+Try updating the vendored directories of all of our go projects in unionlabs/union repository with our nifty nix command:
 
 ```sh
 nix run .\#go-vendor
