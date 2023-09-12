@@ -47,7 +47,7 @@ It's suggested to have 10 blocks between each upgrade.
 1. Creating the `proposal-VERSION.json`
 2. `./uniond tx gov draft-proposal --node https://rpc.0xc0dejug.uno:443`
 3. Change it so that it matches the following structure, as the default is incorrect:
-```
+```json
 {
  "messages": [
   {
