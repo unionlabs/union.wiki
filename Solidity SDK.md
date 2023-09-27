@@ -8,7 +8,7 @@ The [**IIBCModule**](https://github.com/unionlabs/union/blob/0b9833120051dcd8708
 > **Caution**
 > Every callback must only be callable by the IBC module. Protocol developers must ensure that an appropriate **`onlyIBC`** modifier decorates all the callbacks.
 
-To see an example using the Solidity SDK, refer to our [PingPong contract](./PingPong.md)
+To see an example using the Solidity SDK, refer to our [[PingPong contract|PingPong]]
 
 Below is an explanation of each function:
 
