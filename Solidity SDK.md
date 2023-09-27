@@ -1,20 +1,14 @@
-# Solidity SDK
-
-:::info
-
-The reader is expected to be familiar with [**IBC**](https://ibcprotocol.org/) and [**Solidity**](https://docs.soliditylang.org/en/v0.8.21/).
-
-:::
+> **Note**
+> The reader is expected to be familiar with [**IBC**](https://ibcprotocol.org/) and [**Solidity**](https://docs.soliditylang.org/en/v0.8.21/).
 
 ## Introduction
 
 The [**IIBCModule**](https://github.com/unionlabs/union/blob/0b9833120051dcd87080a4f1ed61aa1886562190/evm/contracts/core/05-port/IIBCModule.sol) interface defines a set of functions that modules must implement to enable cross-chain communication over IBC. These functions are callbacks that handle various stages of the IBC handshake and packet processing.
 
-:::caution
+> **Caution**
+> Every callback must only be callable by the IBC module. Protocol developers must ensure that an appropriate **`onlyIBC`** modifier decorates all the callbacks.
 
-Every callback must only be callable by the IBC module. Protocol developers must ensure that an appropriate **`onlyIBC`** modifier decorates all the callbacks.
-
-:::
+To see an example using the Solidity SDK, refer to our [PingPong contract](./PingPong.md)
 
 Below is an explanation of each function:
 
@@ -72,11 +66,8 @@ This function is responsible for processing incoming packets. It must return an 
 - `IbcCoreChannelV1Packet.Data`: Data of the received packet.
 - `relayer`: Address of the relayer.
 
-:::caution
-
-The module MUST ensure that if the acknowledgement is successful, state changes are written; otherwise, they are discarded.
-
-:::
+> **Caution**
+> The module MUST ensure that if the acknowledgement is successful, state changes are written; otherwise, they are discarded.
 
 ### `onAcknowledgementPacket`
 
