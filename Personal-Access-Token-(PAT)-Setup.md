@@ -16,6 +16,7 @@ Repository permissions: Contents - read-only
 ```
 4. Click "Generate token"
 5. Copy the token to a secure location, such as a password manager
+6. Message @cor to ask him to approve your PAT request
 
 ## Configuring Nix to use your PAT:
 
