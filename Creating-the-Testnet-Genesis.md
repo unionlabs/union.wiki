@@ -98,7 +98,7 @@ Before the host node is able to produce the final genesis config, each validator
 
 ### Generating a Genesis Transaction
 
-Before continuing, replace `~/.uniond/config/genesis.json` with the proto-config supplied by the host node. Also ensure you have replaced `~/.uniond/config/priv_validator_key.json` with the `bn254` key pair you generated earlier.
+Before continuing, replace `~/.uniond/config/genesis.json` with the proto-config supplied by the host node.
 
 To generate the genesis transaction, we will use `uniond gentx`.
 
@@ -113,13 +113,13 @@ The following values should be defined as follows:
 - `MONIKER` Your moniker ID.
 
 ```sh
-uniond gentx $KEY_NAME $STAKE "bn254" --chain-id union-testnet-1 --pubkey $PUBKEY --moniker $MONIKER
+uniond gentx $KEY_NAME $STAKE "bn254" --chain-id union-testnet-1 --pubkey $PUBKEY --moniker $MONIKER --home $UNION_CONFIG
 ```
-_NOTE: If you store your uniond configuration in a non-default home directory, then make sure to pass the `--home` flag._
+_NOTE: Make sure to pass the `--home` flag, even if use the default directory._
 
 You can gentx for your validator in one command like this:
 ```
-uniond gentx $KEY_NAME $STAKE "bn254" --chain-id union-testnet-3 --pubkey $(uniond tendermint show-validator --home .) --moniker $MONIKER --home .
+uniond gentx $KEY_NAME $STAKE "bn254" --chain-id union-testnet-3 --pubkey $(uniond tendermint show-validator --home $UNION_CONFIG) --moniker $MONIKER --home $UNION_CONFIG
 ```
 
 This should create a `.json` file under `~/.uniond/config/gentx/`. This `.json` file should be provided to the host node.
