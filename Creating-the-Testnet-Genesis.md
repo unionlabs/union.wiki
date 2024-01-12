@@ -113,7 +113,8 @@ The following values should be defined as follows:
 - `MONIKER` Your moniker ID.
 
 ```sh
-uniond genesis gentx $KEY_NAME $STAKE "bn254" --chain-id union-testnet-1 --pubkey $PUBKEY --moniker $MONIKER --home $UNION_CONFIG```
+uniond genesis gentx $KEY_NAME $STAKE "bn254" --chain-id union-testnet-1 --pubkey $PUBKEY --moniker $MONIKER --home $UNION_CONFIG
+```
 _NOTE: Make sure to pass the `--home` flag, even if use the default directory._
 
 You can gentx for your validator in one command like this:
