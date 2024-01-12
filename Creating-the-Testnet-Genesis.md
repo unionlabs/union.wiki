@@ -113,13 +113,12 @@ The following values should be defined as follows:
 - `MONIKER` Your moniker ID.
 
 ```sh
-uniond gentx $KEY_NAME $STAKE "bn254" --chain-id union-testnet-1 --pubkey $PUBKEY --moniker $MONIKER --home $UNION_CONFIG
-```
+uniond genesis gentx $KEY_NAME $STAKE "bn254" --chain-id union-testnet-1 --pubkey $PUBKEY --moniker $MONIKER --home $UNION_CONFIG```
 _NOTE: Make sure to pass the `--home` flag, even if use the default directory._
 
 You can gentx for your validator in one command like this:
 ```
-uniond gentx $KEY_NAME $STAKE "bn254" --chain-id union-testnet-3 --pubkey $(uniond tendermint show-validator --home $UNION_CONFIG) --moniker $MONIKER --home $UNION_CONFIG
+uniond genesis gentx $KEY_NAME $STAKE "bn254" --chain-id union-testnet-3 --pubkey $(uniond tendermint show-validator --home $UNION_CONFIG) --moniker $MONIKER --home $UNION_CONFIG
 ```
 
 This should create a `.json` file under `~/.uniond/config/gentx/`. This `.json` file should be provided to the host node.
