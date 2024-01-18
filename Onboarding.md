@@ -31,4 +31,6 @@ Read the [IBC whitepaper](https://arxiv.org/pdf/2006.15918.pdf)
 
 ## Zero-Knowledge cryptography
 
+We recommend watching [this lecture series on ZK](https://www.youtube.com/watch?v=uchjTIlPzFo&list=PLS01nW3Rtgor_yJmQsGBZAg5XM4TSGpPs)
+
 The foundations of ZK lie in Eliptic Curve Cryptography, we recommend reading [this gentle introduction to ECC](https://andrea.corbellini.name/2015/05/17/elliptic-curve-cryptography-a-gentle-introduction/)
