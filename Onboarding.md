@@ -18,3 +18,17 @@ TODO
 
 We recommend [zero to nix site](https://zero-to-nix.com/)
 
+## Concepts
+
+### Merkle trees and merkle proofs
+
+https://ethereum.org/en/developers/tutorials/merkle-proofs-for-offline-data-integrity
+
+### IBC
+
+Read the [IBC whitepaper](https://arxiv.org/pdf/2006.15918.pdf)
+
+
+## Zero-Knowledge cryptography
+
+The foundations of ZK lie in Eliptic Curve Cryptography, we recommend reading [this gentle introduction to ECC](https://andrea.corbellini.name/2015/05/17/elliptic-curve-cryptography-a-gentle-introduction/)
