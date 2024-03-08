@@ -23,7 +23,9 @@ TODO: mermaid
 
 There are read-only and read-write API's that are needed to be implemented. Read-write API's are called via using the `sudo` entrypoint while the read-only API's are being called via using the `query` entrypoint. The implementation should handle all the messages as if it's a regular `CosmWasm` contract. Here is an example:
 
-```rust   
+```rust
+// Go to the following link to see all the sudo messages.
+// https://github.com/cosmos/ibc-go/blob/wasm-v8.0.0/modules/light-clients/08-wasm/types/contract_api.go#L52
 fn sudo(
     deps: DepsMut<Self::CustomQuery>,
     env: Env,
@@ -36,6 +38,8 @@ fn sudo(
     }
 }
 
+// Go to the following link to see all the query messages.
+// https://github.com/cosmos/ibc-go/blob/wasm-v8.0.0/modules/light-clients/08-wasm/types/contract_api.go#L19
 fn query(
     deps: Deps<Self::CustomQuery>,
     env: Env,
@@ -44,9 +48,75 @@ fn query(
     match msg {
         QueryMsg::VerifyClientMessage { ... } => { }
         QueryMsg::CheckForMisbehaviour { ... } => { }
+        // ...other messages
     }
 }
 ```
 
+[The contract API](https://github.com/cosmos/ibc-go/blob/wasm-v8.0.0/modules/light-clients/08-wasm/types/contract_api.go) defines all the messages that are needed to be implemented.
 
+## Instantiate the contract
 
+The light client contract needs to get instantiated first. We implement the following entrypoint for this:
+
+```rust
+#[entry_point]
+pub fn instantiate(
+    mut deps: DepsMut,
+    env: Env,
+    info: MessageInfo,
+    msg: InstantiateMsg,
+) -> Result<Response, Error>;
+```
+
+[InstantiateMessage](https://github.com/cosmos/ibc-go/blob/wasm-v8.0.0/modules/light-clients/08-wasm/types/contract_api.go#L9) is passed to this entrypoint as the `msg` field.
+
+Here is the definition of the `InstantiateMessage`.
+```go
+type InstantiateMessage struct {
+	ClientState    []byte `json:"client_state"`
+	ConsensusState []byte `json:"consensus_state"`
+	Checksum       []byte `json:"checksum"`
+}
+```
+
+The light client can do sanity checks here but it's mandatory for it to commit the states to the correct store paths with the correct format.
+
+### Note on client and consensus states
+
+Client and consensus states are defined as follows:
+
+```go
+// https://github.com/cosmos/ibc-go/blob/wasm-v8.0.0/modules/light-clients/08-wasm/types/wasm.pb.go#L28
+type ClientState struct {
+	// bytes encoding the client state of the underlying light client
+	// implemented as a Wasm contract.
+	Data         []byte       `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
+	Checksum     []byte       `protobuf:"bytes,2,opt,name=checksum,proto3" json:"checksum,omitempty"`
+	LatestHeight types.Height `protobuf:"bytes,3,opt,name=latest_height,json=latestHeight,proto3" json:"latest_height"`
+}
+```
+
+```go
+// https://github.com/cosmos/ibc-go/blob/wasm-v8.0.0/modules/light-clients/08-wasm/types/wasm.pb.go#L70
+type ConsensusState struct {
+	// bytes encoding the consensus state of the underlying light client
+	// implemented as a Wasm contract.
+	Data []byte `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
+}
+```
+
+Note that both the client state and the consensus state are wrapped with the `ClientState` and `ConsensusState` that are defined under the wasm types. The light client developer can choose what concrete `ClientState` and `ConsensusState` they use and how it is being encoded. The `data` fields in both of the data types will store the concrete state and it will be treated as opaque bytes.
+
+The most important think to note here is the light client **MUST** save its state under the corresponding key with the following format:
+
+```
+Any {
+  type_url: "..",
+  value: ProtoEncoded(wasm.ConsensusState {
+    data: [...]
+  }) 
+}
+```
+
+The commitment keys are defined in the [IBC spec](https://github.com/cosmos/ibc/blob/0238989da88e790ec4daea7214ff3521cc264137/spec/core/ics-002-client-semantics/README.md#store-paths).
