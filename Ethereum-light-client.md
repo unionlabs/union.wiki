@@ -113,8 +113,102 @@ Note here that as we said before, even the light client implementation doesn't n
 
 ## Entrypoints to be implemented
 
-In CosmWasm, there are no custom callable functions but rather a single entrypoint which is `sudo`. This takes a [SudoMsg](https://github.com/unionlabs/union/blob/47e26f1d09802ad7d873ee9f1cb9e7c3539ecc18/lib/ics-008-wasm-client/src/msg.rs#L52) parameter which is an enum of all the expected message types.
+There are no custom callable functions but rather a single entrypoint which is `sudo`. This takes a [SudoMsg](https://github.com/unionlabs/union/blob/47e26f1d09802ad7d873ee9f1cb9e7c3539ecc18/lib/ics-008-wasm-client/src/msg.rs#L52) parameter which is an enum of all the expected message types.
 
 Note that in our implementation, this function is automatically defined by using [this macro](https://github.com/unionlabs/union/blob/47e26f1d09802ad7d873ee9f1cb9e7c3539ecc18/light-clients/ethereum-light-client/src/contract.rs#L61).
 
+## Membership verification
 
+Membership verification is used for verifying that the chain we track really have the commitment it claims. For example, let's say that we are transfering a packet from Ethereum to Union. This packet will be relayed with a proof that it is really committed at the Ethereum side. If this commitment verification wouldn't be there, note that any third party could trick the light client into believing that some action is taken.
+
+In IBC, you can also verify the absence of the storage. This means that we are verifying that the counterparty chain doesn't store a value at the given key. This is useful when timeouts occur. For example, let's say that Ethereum sent packet A to Union but it never made it to Union. In this case, Ethereum has to verify the packet really is timed-out. Otherwise, an adversary could make Ethereum believe that the packet is timed-out when it actually reached Union. In this case for example, it could get its tokens back on Ethereum while they are also minted in the Union side.
+
+EVM uses merkle tree for its storage, hence the proof is merkle path which we can verify against the merkle root. This merkle root here is the `storage_root` which we keep track of by saving it to the `ConsensusState`.
+
+Let's take a look at the individual parameters:
+- `path`: The commitment key. eg. `clients/cometbls-1/clientState`. Note that these keys are defined under [ICS-023](https://github.com/cosmos/ibc/blob/main/spec/core/ics-023-vector-commitments/README.md).
+- `value`: If the proof is for absence, there is no value. But otherwise, we expect the value that is stored at the counterparty chain. Although the counterparty chain stores the hash of the value, this function takes the value itself.
+- `proof`: Chain-specific proof of commitment. For ethereum, this contains `key`, `value`(hash), and the `merkle proof`. 
+- `delay_*`: TODO(aeryz): check when this is useful
+- `height`: Height at when this proof is generated. This is important because we need to verify the proof against the correct `storage_root`. And for that, we need to be able to get read the `storage_root` from the `ConsensusState` which we saved at `height`.
+
+[See source.](https://github.com/unionlabs/union/blob/47e26f1d09802ad7d873ee9f1cb9e7c3539ecc18/lib/ics-008-wasm-client/src/msg.rs#L53)
+```rust
+fn verify_membership(
+    deps: Deps<Self::CustomQuery>,
+    height: Height,
+    delay_time_period: u64,
+    delay_block_period: u64,
+    proof: Vec<u8>,
+    mut path: MerklePath,
+    value: ics008_wasm_client::StorageState,
+) -> Result<(), Self::Error>;
+```
+
+### Our implementation notes
+
+Note again that we are verifying the proof against the `storage_root` that is saved at `height`.
+```rust
+        let consensus_state: WasmConsensusState =
+            read_consensus_state(deps, &height)?.ok_or(Error::ConsensusStateNotFound(height))?;
+
+```
+
+In [here](https://github.com/unionlabs/union/blob/47e26f1d09802ad7d873ee9f1cb9e7c3539ecc18/light-clients/ethereum-light-client/src/client.rs#L429), we are calling the following function to make sure that the commitment key is correct:
+```rust
+fn check_commitment_key(path: &str, ibc_commitment_slot: U256, key: H256) -> Result<(), Error> {
+    let expected_commitment_key = generate_commitment_key(path, ibc_commitment_slot);
+
+    // Data MUST be stored to the commitment path that is defined in ICS23.
+    if expected_commitment_key != key {
+        Err(Error::InvalidCommitmentKey {
+            expected: expected_commitment_key,
+            found: key,
+        })
+    } else {
+        Ok(())
+    }
+}
+```
+
+One could ask shouldn't Ethereum supposed to make its commitments under the commitment paths defined in ICS-23? Yes but no. We are actually making the commitments to [this mapping](https://github.com/unionlabs/union/blob/47e26f1d09802ad7d873ee9f1cb9e7c3539ecc18/evm/contracts/core/24-host/IBCStore.sol#L14) which is:
+
+```sol
+    mapping(bytes32 => bytes32) public commitments;
+```
+
+In EVM there are 256 bits long slots to save the data and we are hashing the commitment key for performance reasons to make it fit into a single slot. But in EVM, `mapping` does not work like other traditional maps from other programming languages. `mapping` calculates unique slot numbers for every value by using the key and save the value at that slot. One could ask here what if there are two `mapping`s which contain the same key. That's why it is also adding another parameter to the calculation to make it unique. In Solidity, all the globals get a corresponding slot number. So in our case for example, `commitments` would get `1`, `clientRegistry` would get `2` and etc. `mapping` benefits this slot to calculate the commitment key. It uses the following algorithm to calculate the slot number for a value:
+
+```
+keccak256(key || slot)
+```
+
+Note that we get `ibc_commitment_slot` during the chain initialization via `ClientState`. This is the slot of the `commitments` mapping and this is never expected to be changed unless there is a hard upgrade which we will talk about later.
+
+
+The following is the tricky part that we were talking about previously. When opening a connection, the IBC implementation makes sure that the counterparty light client saved the `ConsensusState` as expected. In order to do that, it is generating the `ConsensusState` that it expects [here](https://github.com/cosmos/ibc-go/blob/main/modules/core/03-connection/keeper/handshake.go#L96) and call the membership verification. This data is protobuf encoded but our solidity implementation uses eth abi encoding for performance reasons. Hence in the client, we need to make sure that we are recomputing the same exact value that Ethereum stores in order to verify the proof.
+
+This encoding difference only exists in `ClientState` and `ConsensusState` right now.
+
+```rust
+    let canonical_value = match path {
+        Path::ClientStatePath(_) => {
+            Any::<cometbls::client_state::ClientState>::decode_as::<Proto>(raw_value.as_ref())
+                .map_err(|e| Error::DecodeFromProto {
+                    reason: format!("{e:?}"),
+                })?
+                .0
+                .encode_as::<EthAbi>()
+        }
+        Path::ClientConsensusStatePath(_) => Any::<
+            wasm::consensus_state::ConsensusState<cometbls::consensus_state::ConsensusState>,
+        >::decode_as::<Proto>(raw_value.as_ref())
+        .map_err(|e| Error::DecodeFromProto {
+            reason: format!("{e:?}"),
+        })?
+        .0
+        .data
+        .encode_as::<EthAbi>(),
+        _ => raw_value,
+    };
+```
