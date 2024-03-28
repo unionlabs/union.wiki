@@ -10,12 +10,12 @@ Sometimes, it's necessary to know the `x/gov` module account (or the accounts of
 
 for sdk 47:
 ```sh
-<appd> query auth accounts --output json | jq '.accounts[] | select(.name == "gov")'
+$APPD query auth accounts --output json | jq '.accounts[] | select(.name == "gov")'
 ```
 
 for sdk 50:
 ```sh
-<appd> query auth accounts --output json | jjq '.accounts[] | select(.type == "cosmos-sdk/ModuleAccount") | select(.value.name == "gov") | .value.address'
+$APPD query auth accounts --output json | jjq '.accounts[] | select(.type == "cosmos-sdk/ModuleAccount") | select(.value.name == "gov") | .value.address'
 ```
 
 or, if the chain supports it, the `cosmos/upgrade/v1beta1/authority` endpoint will return the same value.
