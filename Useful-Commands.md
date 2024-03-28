@@ -8,9 +8,17 @@ Feel free to update this document if you think it's missing content :)
 
 Sometimes, it's necessary to know the `x/gov` module account (or the accounts of other modules). To reveal the `x/gov` module account, run the following:
 
+for sdk 47:
 ```sh
-uniond query auth accounts --output json | jq '.accounts[] | select(.name == "gov")'
+<appd> query auth accounts --output json | jq '.accounts[] | select(.name == "gov")'
 ```
+
+for sdk 50:
+```sh
+<appd> query auth accounts --output json | jjq '.accounts[] | select(.type == "cosmos-sdk/ModuleAccount") | select(.value.name == "gov") | .value.address'
+```
+
+or, if the chain supports it, the `cosmos/upgrade/v1beta1/authority` endpoint will return the same value.
 
 ## Running a `uniond` command with docker
 
