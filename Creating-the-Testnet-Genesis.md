@@ -106,20 +106,20 @@ The following values should be defined as follows:
 
 - `KEY_NAME` Name of the app key you created/restored earlier.
 
-- `STAKE` The stake you will put down to be a validator (`10000000 <= STAKE < genesis_balance`).
+- `STAKE` The stake you will put down to be a validator "1000000000000muno"(`10000000 <= STAKE < genesis_balance`).
 
 - `PUBKEY` the value returned from `uniond tendermint show-validator`
 
 - `MONIKER` Your moniker ID.
 
 ```sh
-uniond genesis gentx $KEY_NAME $STAKE "bn254" --chain-id union-testnet-5 --pubkey $PUBKEY --moniker $MONIKER --home $UNION_CONFIG
+uniond genesis gentx $KEY_NAME $STAKE --chain-id union-testnet-7 --pubkey $PUBKEY --moniker $MONIKER --home $UNION_CONFIG
 ```
 _NOTE: Make sure to pass the `--home` flag, even if use the default directory._
 
 You can gentx for your validator in one command like this:
 ```
-uniond genesis gentx $KEY_NAME $STAKE "bn254" --chain-id union-testnet-5 --pubkey $(uniond tendermint show-validator --home $UNION_CONFIG) --moniker $MONIKER --home $UNION_CONFIG
+uniond genesis gentx $KEY_NAME $STAKE --chain-id union-testnet-7 --pubkey $(uniond tendermint show-validator --home $UNION_CONFIG) --moniker $MONIKER --home $UNION_CONFIG
 ```
 
 This should create a `.json` file under `~/.uniond/config/gentx/`. This `.json` file should be provided to the host node.
