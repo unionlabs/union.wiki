@@ -1,0 +1,2 @@
+- cosmos-registry: https://github.com/cosmos/chain-registry (union: https://github.com/cosmos/chain-registry/tree/master/testnets/uniontestnet)
+- keplr-chain-registry https://github.com/chainapsis/keplr-chain-registry (union: https://github.com/chainapsis/keplr-chain-registry/blob/main/cosmos/union-testnet.json)
