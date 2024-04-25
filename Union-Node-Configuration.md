@@ -10,7 +10,7 @@ To ensure large request aren't denied when, like when uploading a light client, 
 
   ```toml
   # Maximum size of request body, in bytes
-  max_body_bytes = 1000000
+  max_body_bytes = 10000000
   ```
 
 2. Inside `config.toml` under the `mempool` table, we should change `max_tx_bytes` to something larger: `10000000` (10 MB)
