@@ -25,5 +25,5 @@ To ensure large request aren't denied when, like when uploading a light client, 
 
   ```toml
   # RPCMaxBodyBytes defines the CometBFT maximum request body (in bytes).
-  rpc-max-body-bytes = 1000000
+  rpc-max-body-bytes = 10000000
   ```
