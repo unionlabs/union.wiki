@@ -6,3 +6,4 @@ Whenever submitting a blogpost, please ensure that
 - [ ] Diagrams in the post itself are `.svg` if feasible, and only fallback to `.png`/`.jpg` if filesize explodes. Don't use other image formats.
 - [ ] Cover images render properly when sending a link to the post to someone.
 - [ ] `nix fmt` and `nix build .\#checks.aarch64-linux.spellcheck -L` have been ran.
+- [ ] If it contains a 3D model, ensure that it renders at (close to) 60fps on your phone
