@@ -20,5 +20,6 @@ Repository permissions: Contents - read-only
 
 ## Configuring Nix to use your PAT:
 
-1. `touch ~/.config/nix/nix.conf`
-2. Insert `access-tokens = github.com=github_pat_XYZ123...`
+1. `mkdir -p ~/.config/nix`
+2. `touch ~/.config/nix/nix.conf`
+3. Insert `access-tokens = github.com=github_pat_XYZ123...`
