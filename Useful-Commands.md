@@ -15,7 +15,7 @@ $APPD query auth accounts --output json | jq '.accounts[] | select(.name == "gov
 
 for sdk 50:
 ```sh
-$APPD query auth accounts --output json | jjq '.accounts[] | select(.type == "cosmos-sdk/ModuleAccount") | select(.value.name == "gov") | .value.address'
+$APPD query auth accounts --output json | jq '.accounts[] | select(.type == "cosmos-sdk/ModuleAccount") | select(.value.name == "gov") | .value.address'
 ```
 
 or, if the chain supports it, the `cosmos/upgrade/v1beta1/authority` endpoint will return the same value.
