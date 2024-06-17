@@ -9,3 +9,5 @@
   repo: https://github.com/chainapsis/keplr-chain-registry
   
   union info: https://github.com/chainapsis/keplr-chain-registry/blob/main/cosmos/union-testnet.json
+
+- jsr: where the TypeScript SDK is currently published (npm alternative): https://jsr.io
