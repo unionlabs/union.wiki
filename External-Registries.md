@@ -9,10 +9,6 @@
   repo: https://github.com/chainapsis/keplr-chain-registry
   
   union info: https://github.com/chainapsis/keplr-chain-registry/blob/main/cosmos/union-testnet.json
-
-- cosmology registry
-
-  repo: https://github.com/cosmology-tech/chain-registry
   
   union info: 
 
