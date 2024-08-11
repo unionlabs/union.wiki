@@ -10,4 +10,10 @@
   
   union info: https://github.com/chainapsis/keplr-chain-registry/blob/main/cosmos/union-testnet.json
 
+- cosmology registry
+
+  repo: https://github.com/cosmology-tech/chain-registry
+  
+  union info: 
+
 - jsr: where the TypeScript SDK is currently published (npm alternative): https://jsr.io
