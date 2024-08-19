@@ -2,6 +2,7 @@
 - Do not use `$:` syntax. It makes it very hard to reason about what triggers an update of a derived value, making it error prone. It has also been removed completely in Svelte 5.
 - [DRY: Do not copy-paste code](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
 - Try to break your PR. Before marking a PR as "ready for review", really try to break it. connect/disconnect wallets. change url params, spam-click buttons, etc. Try to break the app.
+- Before marking a PR as ready for review, ensure that it looks correct on every possible screen size, in both light and dark mode.
 - In order to keep PRs reviewable, put dependency changes in separate PRs.
 - Do not use `my/px-auto` to align items. Instead, [use flexbox](https://css-tricks.com/snippets/css/a-guide-to-flexbox/) for alignment.
 - Do not use inlined hardcoded colors. Instead, only use colors from the tailwind theme. If you need a new color, then add it to the theme. The only exception is elements that are in the style of third parties.
