@@ -19,13 +19,13 @@ _Note: The variable ` $KEY_NAME` is to be replaced by whatever name you desire t
 Create the new key pair, making sure to note the mnemonic seed and public key:
 
 ```sh
-uniond keys add $KEY_NAME
+uniond --home ./uniond-home keys add $KEY_NAME
 ```
 
 Ensure the public key and other details match:
 
 ```sh
-uniond keys show $KEY_NAME -a
+uniond --home ./uniond-home  keys show $KEY_NAME -a
 ```
 
 ### Import an Existing Key Pair
@@ -33,13 +33,13 @@ uniond keys show $KEY_NAME -a
 Restore existing Union wallet with mnemonic seed phrase:
 
 ```sh
-uniond keys add $KEY_NAME --recover
+uniond --home ./uniond-home  keys add $KEY_NAME --recover
 ```
 
 Ensure the public key and other details match:
 
 ```sh
-uniond keys show $KEY_NAME -a
+uniond --home ./uniond-home  keys show $KEY_NAME -a
 ```
 
 # Genesis Configuration Options
