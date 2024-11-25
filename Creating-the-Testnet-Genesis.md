@@ -49,7 +49,7 @@ Before anything else, an initial genesis file must be created with some basic co
 To create the initial genesis file at `~/.uniond/config/genesis.json`, both the host node and genesis validators should run:
 
 ```sh
-uniond init $MONIKER bn254
+uniond init $MONIKER --consensus-key-algo bn254
 ```
 
 This creates a new genesis file with the current time as the `genesis_time`.
